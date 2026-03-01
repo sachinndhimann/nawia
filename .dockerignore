@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.git
+.github
+.venv
+venv
+.env
+infra
+grafana
+prometheus
+postman
+*.md

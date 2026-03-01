@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NAWIA Public Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>NAWIA Public Dashboard</h1>
+      <p>Aggregated city and zone metrics. No PII and no exact GPS.</p>
+    </header>
+
+    <section class="controls">
+      <label>
+        API Base URL
+        <input id="apiBaseUrl" type="text" value="https://api.example.com" />
+      </label>
+      <label>
+        City
+        <input id="city" type="text" value="Dharamshala" />
+      </label>
+      <label>
+        From
+        <input id="fromDate" type="date" />
+      </label>
+      <label>
+        To
+        <input id="toDate" type="date" />
+      </label>
+      <button id="loadBtn">Load</button>
+    </section>
+
+    <section class="cards" id="overviewCards"></section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <h2>Zone Metrics</h2>
+        <canvas id="zoneChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Daily Time Series (First Zone)</h2>
+        <canvas id="dailyChart"></canvas>
+      </div>
+    </section>
+
+    <section class="note">
+      <h3>Privacy Notice</h3>
+      <p>
+        Public API intentionally excludes private notes, media URLs, adopter details, and exact geolocation.
+        Data is aggregated by city/zone only.
+      </p>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

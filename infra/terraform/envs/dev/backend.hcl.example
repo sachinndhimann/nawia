@@ -1,0 +1,6 @@
+# Example remote state configuration for `terraform init -backend-config=backend.hcl`
+bucket         = "nawia-terraform-state"
+key            = "dev/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "nawia-terraform-locks"
+encrypt        = true

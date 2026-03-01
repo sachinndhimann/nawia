@@ -1,0 +1,200 @@
+{
+  "info": {
+    "_postman_id": "f7be8e1a-7494-4f35-8f8d-7a4f1e2f6f2a",
+    "name": "NAWIA v0.1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "National Animal Welfare Intelligence API"
+  },
+  "item": [
+    {
+      "name": "Health & Metrics",
+      "item": [
+        {
+          "name": "GET /healthz",
+          "request": {
+            "method": "GET",
+            "url": "{{API_BASE_URL}}/healthz"
+          }
+        },
+        {
+          "name": "GET /metrics",
+          "request": {
+            "method": "GET",
+            "url": "{{API_BASE_URL}}/metrics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Endpoints",
+      "item": [
+        {
+          "name": "POST /v1/orgs",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-Admin-Token", "value": "{{ADMIN_TOKEN}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Peepal Farm\",\n  \"city\": \"Dharamshala\",\n  \"state\": \"Himachal Pradesh\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/orgs"
+          }
+        },
+        {
+          "name": "POST /v1/orgs/{org_id}/api-keys",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-Admin-Token", "value": "{{ADMIN_TOKEN}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"postman-key\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/orgs/{{ORG_ID}}/api-keys"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Org Private Endpoints",
+      "item": [
+        {
+          "name": "POST /v1/zones",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Dharamshala\",\n  \"state\": \"Himachal Pradesh\",\n  \"name\": \"Zone X\",\n  \"centroid_lat\": 32.22,\n  \"centroid_lng\": 76.33,\n  \"privacy_level\": \"high\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/zones"
+          }
+        },
+        {
+          "name": "GET /v1/zones",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" }
+            ],
+            "url": "{{API_BASE_URL}}/v1/zones?city=Dharamshala&state=Himachal%20Pradesh"
+          }
+        },
+        {
+          "name": "POST /v1/orgs/{org_id}/rescue-cases",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reported_at\": \"2026-03-01T10:00:00Z\",\n  \"source\": \"helpline\",\n  \"species\": \"dog\",\n  \"sex\": \"female\",\n  \"estimated_age_months\": 24,\n  \"zone_id\": \"zone_dharamshala_central\",\n  \"severity\": \"high\",\n  \"status\": \"open\",\n  \"injury_types\": [\"wound\"],\n  \"notes_private\": \"Internal only\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/orgs/{{ORG_ID}}/rescue-cases"
+          }
+        },
+        {
+          "name": "GET /v1/orgs/{org_id}/rescue-cases",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" }
+            ],
+            "url": "{{API_BASE_URL}}/v1/orgs/{{ORG_ID}}/rescue-cases?from={{FROM_DATE}}T00:00:00Z&to={{TO_DATE}}T23:59:59Z&severity=critical"
+          }
+        },
+        {
+          "name": "POST /v1/orgs/{org_id}/events",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_type\": \"daily_ops\",\n  \"event_date\": \"2026-03-01\",\n  \"city\": \"Dharamshala\",\n  \"state\": \"Himachal Pradesh\",\n  \"zone_id\": \"zone_dharamshala_central\",\n  \"counts\": {\"sterilizations\": 3, \"rabies_vaccinations\": 9, \"deceased\": 0},\n  \"metadata\": {\"team\": \"A\"},\n  \"notes_private\": \"Internal\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/orgs/{{ORG_ID}}/events"
+          }
+        },
+        {
+          "name": "GET /v1/orgs/{org_id}/events",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" }
+            ],
+            "url": "{{API_BASE_URL}}/v1/orgs/{{ORG_ID}}/events?from={{FROM_DATE}}&to={{TO_DATE}}&event_type=daily_ops"
+          }
+        },
+        {
+          "name": "POST /v1/orgs/{org_id}/adoptions",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"case_id\": \"case_seed_20260201_1234\",\n  \"adopted_at\": \"2026-03-01T11:00:00Z\",\n  \"adoption_city\": \"Dharamshala\",\n  \"adoption_state\": \"Himachal Pradesh\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/orgs/{{ORG_ID}}/adoptions"
+          }
+        },
+        {
+          "name": "POST /v1/adoptions/{adoption_id}/followups",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "X-API-Key", "value": "{{API_KEY}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"at\": \"2026-03-05T10:00:00Z\",\n  \"status\": \"stable\",\n  \"notes_private\": \"Follow-up note\"\n}"
+            },
+            "url": "{{API_BASE_URL}}/v1/adoptions/{{ADOPTION_ID}}/followups"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Endpoints",
+      "item": [
+        {
+          "name": "GET /v1/public/cities/{city}/overview",
+          "request": {
+            "method": "GET",
+            "url": "{{API_BASE_URL}}/v1/public/cities/Dharamshala/overview?from={{FROM_DATE}}&to={{TO_DATE}}"
+          }
+        },
+        {
+          "name": "GET /v1/public/cities/{city}/zones",
+          "request": {
+            "method": "GET",
+            "url": "{{API_BASE_URL}}/v1/public/cities/Dharamshala/zones?from={{FROM_DATE}}&to={{TO_DATE}}"
+          }
+        },
+        {
+          "name": "GET /v1/public/zones/{zone_id}/daily",
+          "request": {
+            "method": "GET",
+            "url": "{{API_BASE_URL}}/v1/public/zones/zone_dharamshala_central/daily?from={{FROM_DATE}}&to={{TO_DATE}}"
+          }
+        }
+      ]
+    }
+  ]
+}

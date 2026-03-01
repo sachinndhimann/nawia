@@ -1,0 +1,1 @@
+"""NAWIA application package."""

@@ -1,0 +1,19 @@
+# Required
+aws_region          = "us-east-1"
+github_org          = "your-github-org"
+github_repo         = "nawia"
+
+db_username         = "nawia"
+db_password         = "replace-me-strong-password"
+admin_token         = "replace-me-admin-token"
+api_key_pepper      = "replace-me-api-pepper"
+
+dashboard_bucket_name = "nawia-dev-dashboard-youruniqueid"
+
+# Optional overrides
+image_tag             = "latest"
+desired_count         = 1
+alb_certificate_arn   = ""
+enable_apigateway     = false
+dashboard_domain_name = ""
+dashboard_acm_certificate_arn = ""
